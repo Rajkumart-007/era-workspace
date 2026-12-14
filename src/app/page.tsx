@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
+import IntroOverlay from "@/components/IntroOverlay";
 import RevealWrapper from "@/components/RevealWrapper";
 import WorkspaceMarquee from "@/components/WorkspaceMarquee";
 import MeetingRoomMarquee from "@/components/MeetingRoomMarquee";
@@ -54,6 +55,7 @@ const WHY_ERA_PILLARS = [
 export default function HomePage() {
   return (
     <main className="relative bg-[#F5F1E8] text-[#171717]">
+      <IntroOverlay />
       {/* 1. Preserved Cinematic Scroll-Driven Hero */}
       <HeroSection />
 

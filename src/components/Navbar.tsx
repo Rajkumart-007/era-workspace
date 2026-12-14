@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { markIntroHandledInDocument } from "@/lib/introState";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -22,42 +24,16 @@ export function EraLogo() {
     <Link
       href="/"
       aria-label="ERA Workspace Home"
-      className="group inline-flex items-center gap-2.5 focus:outline-none"
+      className="group inline-flex items-center py-0.5 focus:outline-none"
     >
-      {/* Architectural emblem inspired by the ERA Workspace signage */}
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#171717]/15 bg-[#FAF8F3]/90 transition-colors duration-300 group-hover:border-[#B99A5B]/60">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-          className="text-[#171717]"
-        >
-          <path
-            d="M3.5 6.5L19.5 4L20.5 17.5L4.5 20L3.5 6.5Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M7.5 14.5V9.5H11M7.5 12H10.5M13 14.5V9.5H15.2C16.1 9.5 16.6 10 16.6 10.8C16.6 11.5 16.1 12 15.2 12H13M15.1 12L16.8 14.5"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="text-[15px] font-bold tracking-[0.14em] text-[#171717]">
-          ERA
-        </span>
-        <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.26em] text-[#171717]/65 transition-colors duration-300 group-hover:text-[#B99A5B]">
-          Workspace
-        </span>
-      </span>
+      <Image
+        src="/images/era-logo.png"
+        alt="ERA Workspace"
+        width={157}
+        height={130}
+        priority
+        className="h-9 w-auto object-contain mix-blend-multiply transition-opacity duration-300 group-hover:opacity-85 sm:h-10"
+      />
     </Link>
   );
 }
@@ -66,6 +42,12 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      markIntroHandledInDocument();
+    }
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => {
