@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #f5f1e8;
+  --bg-ivory: #faf8f3;
+  --bg-sand: #ede7da;
+  --text-rich-black: #171717;
+  --text-muted: #524f49;
+  --accent-gold: #b99a5b;
+  --glass-surface: rgba(250, 248, 243, 0.76);
+  --glass-border: rgba(23, 23, 23, 0.08);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-cream);
+    color: var(--text-rich-black);
+    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--text-rich-black);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(185, 154, 91, 0.22);
+    color: #171717;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes workspace-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes workspace-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .workspace-marquee-track {
+    animation: workspace-marquee-rtl 64s linear infinite;
+    will-change: transform;
+  }
+
+  .meeting-marquee-track {
+    animation: workspace-marquee-ltr 64s linear infinite;
+    will-change: transform;
+  }
+
+  .workspace-marquee-viewport:hover .workspace-marquee-track,
+  .workspace-marquee-viewport:focus-within .workspace-marquee-track,
+  .workspace-marquee-viewport:hover .meeting-marquee-track,
+  .workspace-marquee-viewport:focus-within .meeting-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-marquee-track,
+  .meeting-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

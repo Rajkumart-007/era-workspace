@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment variables
+.env*
+!.env.example
+
+# Build outputs
+build/
+dist/
+
+# TypeScript
+*.tsbuildinfo
+
+# Local source / backup files (not required for deployment)
+/frames/
+/workspace.mp4
+/unsplash_pool.json
